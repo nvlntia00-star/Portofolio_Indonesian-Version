@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiavanka Novelina Lutfida — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --sage: #8A9E8C;
+    --dusty-rose: #C4A99C;
+    --charcoal: #2C2C2C;
+    --mid-gray: #6A6A6A;
+    --light-gray: #E8E3DC;
+    --accent: #7A8B6F;
+    --dark-accent: #4A5940;
+    --paper: #FFFDF9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span {
+    font-style: normal;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.75rem;
+    color: var(--sage);
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid-gray);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 8rem 6rem 5rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4rem;
+    border-bottom: 1px solid var(--light-gray);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: 'TNL';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 32vw;
+    color: rgba(138, 158, 140, 0.045);
+    bottom: -8%;
+    right: -4%;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-left {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.08;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--dusty-rose);
+  }
+
+  .hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: var(--mid-gray);
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    padding-top: 0.5rem;
+    min-width: 200px;
+  }
+
+  .hero-skill-box {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 1rem 1.1rem;
+  }
+
+  .hsb-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .hsb-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 0;
+    border-bottom: 1px dotted var(--light-gray);
+    font-size: 0.78rem;
+    color: var(--charcoal);
+    gap: 0.75rem;
+  }
+
+  .hsb-item:last-child { border-bottom: none; }
+
+  .hsb-level {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .hsb-level.native { background: rgba(122,139,111,0.12); color: var(--dark-accent); }
+  .hsb-level.mid    { background: rgba(196,169,156,0.15); color: #8a6358; }
+  .hsb-level.low    { background: rgba(180,180,180,0.15); color: var(--mid-gray); }
+
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--dark-accent);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--charcoal);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--light-gray);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'TNL';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 28vw;
+    color: rgba(138, 158, 140, 0.07);
+    bottom: -5%;
+    right: -10%;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-img-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    max-width: 340px;
+  }
+
+  .hero-img-container img {
+    width: 100%;
+    display: block;
+    filter: sepia(8%) contrast(1.05);
+  }
+
+  .hero-badges {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .badge {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 0.6rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--mid-gray);
+    text-align: right;
+  }
+
+  .badge strong {
+    display: block;
+    color: var(--charcoal);
+    font-weight: 500;
+    font-size: 0.85rem;
+  }
+
+  .hero-taglines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tagline-item {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tagline-item::before {
+    content: '';
+    width: 1rem;
+    height: 1px;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .hero-year {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-motto {
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.08em;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section {
+    padding: 6rem 6rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+    color: var(--charcoal);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--dusty-rose);
+  }
+
+  .lang-table { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .lang-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .lang-name { width: 72px; color: var(--charcoal); flex-shrink: 0; }
+
+  .lang-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--light-gray);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .lang-bar span {
+    display: block;
+    height: 100%;
+    background: var(--sage);
+    border-radius: 2px;
+  }
+
+  .lang-tag {
+    font-size: 0.62rem;
+    padding: 0.15rem 0.5rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lang-tag.native { background: rgba(122,139,111,0.12); color: var(--dark-accent); }
+  .lang-tag.mid    { background: rgba(196,169,156,0.15); color: #8a6358; }
+  .lang-tag.low    { background: rgba(180,180,180,0.15); color: var(--mid-gray); }
+
+  .tool-group { margin-bottom: 1rem; }
+
+  .tool-group-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .tool-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tool-chip {
+    padding: 0.3rem 0.75rem;
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    font-size: 0.73rem;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .tool-chip:hover {
+    border-color: var(--sage);
+    background: var(--cream);
+    color: var(--dark-accent);
+  }
+
+  .tool-chip.learning {
+    border-style: dashed;
+    color: var(--mid-gray);
+  }
+
+  .tool-chip.learning:hover {
+    border-color: var(--dusty-rose);
+    color: var(--charcoal);
+  }
+
+  .tool-chip.learning em {
+    font-size: 0.65rem;
+    color: var(--dusty-rose);
+    font-style: normal;
+    margin-left: 0.25rem;
+  }
+
+  .accordion-card {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    overflow: hidden;
+  }
+
+  .accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    text-align: left;
+    transition: background 0.2s;
+    gap: 1rem;
+  }
+
+  .accordion-header:hover { background: var(--cream); }
+
+  .accordion-icon {
+    font-size: 1.2rem;
+    color: var(--sage);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    font-style: normal;
+  }
+
+  .accordion-card.open .accordion-icon {
+    transform: rotate(45deg);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 1.5rem;
+  }
+
+  .accordion-card.open .accordion-body {
+    max-height: 1000px;
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-sidebar {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .about-stats {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1.25rem;
+    background: var(--paper);
+    border-left: 3px solid var(--sage);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--mid-gray);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-content p:first-of-type {
+    font-size: 1.05rem;
+    color: var(--charcoal);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .skill-tag {
+    padding: 0.6rem 1rem;
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    font-size: 0.75rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--sage);
+    color: var(--dark-accent);
+    background: var(--cream);
+  }
+
+  .skill-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,44,44,0.35);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .skill-popup.show {
+    display: flex;
+  }
+
+  .skill-popup-inner {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 2rem 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .skill-popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--mid-gray);
+    cursor: pointer;
+  }
+
+  .skill-popup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  #skill-popup-text {
+    font-size: 0.85rem;
+    color: var(--mid-gray);
+    line-height: 1.8;
+  }
+
+  .skill-tag::before {
+    content: '✦';
+    color: var(--sage);
+    font-size: 0.6rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    background: var(--warm-white);
+  }
+
+  .exp-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .exp-card {
+    padding: 2.5rem;
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--sage);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+  }
+
+  .exp-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--dusty-rose);
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--dusty-rose);
+    white-space: nowrap;
+  }
+
+  .exp-role {
+    font-size: 0.8rem;
+    color: var(--sage);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-points li {
+    font-size: 0.85rem;
+    color: var(--mid-gray);
+    line-height: 1.7;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .exp-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-size: 0.7rem;
+    top: 0.1em;
+  }
+
+  /* ── WORK SAMPLES ── */
+  #work {
+    background: var(--cream);
+  }
+
+  .work-intro {
+    font-size: 0.92rem;
+    color: var(--mid-gray);
+    line-height: 1.9;
+    max-width: 640px;
+    margin-bottom: 3rem;
+  }
+
+  /* Category Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--light-gray);
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.75rem 1.75rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .tab-btn.active {
+    color: var(--dark-accent);
+    border-bottom-color: var(--dark-accent);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--accent);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; }
+
+  .samples-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sample-card {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 1.75rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sample-card::after {
+    content: '↗';
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 1rem;
+    color: var(--light-gray);
+    transition: all 0.3s;
+  }
+
+  .sample-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    border-color: var(--sage);
+  }
+
+  .sample-card:hover::after {
+    color: var(--sage);
+    transform: translate(3px, -3px);
+  }
+
+  .sample-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--light-gray);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sample-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.4rem;
+  }
+
+  .sample-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .sample-desc {
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    line-height: 1.65;
+  }
+
+  /* Bimbel data section with initials */
+  .bimbel-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .privacy-banner {
+    background: rgba(138, 158, 140, 0.08);
+    border: 1px solid rgba(138, 158, 140, 0.3);
+    border-left: 3px solid var(--sage);
+    padding: 1rem 1.25rem;
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    line-height: 1.7;
+    grid-column: 1 / -1;
+  }
+
+  .privacy-banner strong { color: var(--charcoal); }
+
+  .bimbel-card {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 2rem;
+  }
+
+  .bimbel-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .bimbel-note {
+    font-size: 0.75rem;
+    color: var(--sage);
+    font-style: italic;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    background: var(--light-gray);
+    color: var(--mid-gray);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--light-gray);
+    color: var(--mid-gray);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--cream); }
+
+  .badge-paket {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-basic {
+    background: rgba(138, 158, 140, 0.15);
+    color: var(--accent);
+  }
+
+  .badge-prestasi {
+    background: rgba(196, 169, 156, 0.2);
+    color: var(--dusty-rose);
+  }
+
+  .tutor-attendance {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .tutor-item {
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-left: 2px solid var(--sage);
+    font-size: 0.78rem;
+  }
+
+  .tutor-name {
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.15rem;
+  }
+
+  .tutor-info {
+    color: var(--mid-gray);
+    font-size: 0.72rem;
+  }
+
+  .finance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .finance-card {
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    padding: 1.5rem;
+  }
+
+  .finance-card h5 {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .finance-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px dotted var(--light-gray);
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+  }
+
+  .finance-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 7rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '連絡';
+    position: absolute;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 25vw;
+    color: rgba(255,255,255,0.03);
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  #contact .section-label { color: var(--dusty-rose); }
+  #contact .section-label::before { background: var(--dusty-rose); }
+
+  #contact .section-title { color: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(245, 240, 232, 0.7);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: var(--dusty-rose);
+    color: var(--dusty-rose);
+  }
+
+  .contact-icon {
+    font-size: 1.1rem;
+    width: 1.5rem;
+    text-align: center;
+  }
+
+  .contact-email-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .open-to h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .open-to ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .open-to li {
+    font-size: 0.82rem;
+    color: rgba(245, 240, 232, 0.7);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .open-to li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-size: 0.55rem;
+    top: 0.3em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A1A1A;
+    padding: 2rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.2s; }
+  .hero-subtitle { animation-delay: 0.3s; }
+  .hero-jp { animation-delay: 0.35s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+
+    .hero {
+      flex-direction: column;
+      padding: 7rem 2rem 3rem;
+      gap: 2rem;
+    }
+
+    .hero-right {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .badge { min-width: 0; flex: 1; text-align: left; }
+
+    section { padding: 4rem 2rem; }
+
+    #about {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .about-sidebar { position: static; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .finance-grid { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Tiavanka Novelina
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work Samples</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-year">Portfolio 2026</div>
+    <div class="hero-taglines">
+      <div class="hero-tagline-item">Dukungan Administratif</div>
+      <div class="hero-tagline-item">Koordinasi Siswa</div>
+      <div class="hero-tagline-item">Peningkatan Berkelanjutan</div>
+    </div>
+    <h1 class="hero-name">
+      Tiavanka <em>Novelina</em> Lutfida
+    </h1>
+    <p class="hero-motto">Teliti. Semangat belajar. Siap berkontribusi.</p>
+    <p class="hero-desc">
+      Lulusan D3 Bahasa Jepang dengan pengalaman nyata di administrasi cabang, manajemen data, dan pengajaran daring. Terbiasa bekerja mandiri, teliti, dan bertanggung jawab — siap untuk peluang remote yang bermakna.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">Lihat Work Sample</a>
+      <a href="#contact" class="btn-outline">Hubungi Saya</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-skill-box">
+      <div class="hsb-label">Bahasa</div>
+      <div class="hsb-item"><span>Indonesia</span><span class="hsb-level native">Native</span></div>
+      <div class="hsb-item"><span>Inggris</span><span class="hsb-level mid">Intermediate</span></div>
+      <div class="hsb-item"><span>Jepang</span><span class="hsb-level mid">Intermediate</span></div>
+      <div class="hsb-item"><span>Spanyol</span><span class="hsb-level low">Beginner</span></div>
+    </div>
+    <div class="hero-skill-box">
+      <div class="hsb-label">Tools</div>
+      <div class="hsb-item"><span>Google Workspace</span><span class="hsb-level mid">Aktif</span></div>
+      <div class="hsb-item"><span>Microsoft Office</span><span class="hsb-level mid">Aktif</span></div>
+      <div class="hsb-item"><span>Canva</span><span class="hsb-level native">Lancar</span></div>
+      <div class="hsb-item"><span>Zoom / Meet</span><span class="hsb-level native">Lancar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-sidebar">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Siapa<br><em>saya?</em></h2>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num" style="font-size:1.3rem;">3.72</div>
+        <div class="stat-label">IPK — D3 Bahasa Jepang</div>
+        <div class="stat-label" style="margin-top:0.35rem;">Universitas Darma Persada, 2019–2022</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="font-size:1.3rem;">SMK</div>
+        <div class="stat-label">Pemasaran — SMK Dinamika Pembangunan 2</div>
+        <div class="stat-label" style="margin-top:0.35rem;">Jakarta, 2016–2019</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Bahasa: Indonesia, Inggris, Jepang, Spanyol</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <p>
+      Saya memiliki pengalaman di bidang administrasi dan layanan pelanggan, dengan sebagian besar pekerjaan berasal dari posisi freelance dan satu peran kontrak yang saat ini saya jalani. Saya terbiasa menangani tugas administrasi dasar, penjadwalan, komunikasi dengan klien dan siswa, serta mendukung operasional harian sesuai kebutuhan.
+    </p>
+    <p>
+      Saya menyadari bahwa pengalaman profesional saya masih terus berkembang, sehingga saya terbuka untuk belajar, menerima arahan, dan meningkatkan kemampuan saya melalui kesempatan kerja yang lebih konsisten.
+    </p>
+    <p style="color: var(--accent); font-size: 0.9rem;">
+      ✨ Saat ini terbuka untuk peluang side job yang relevan sesuai dengan keahlian dan ketersediaan waktu saya.
+    </p>
+
+    <div class="skills-grid">
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Mengelola arsip fisik & digital (nota, formulir, surat) di Bimbel Cahaya Pelajar agar mudah diakses dan siap audit.">Document & Filing Management</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Memelihara database siswa berdasarkan paket bimbel dengan akurasi monitoring ±95%.">Data Entry & Database</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Mencatat seluruh pengeluaran operasional cabang dan mengelola petty cash harian.">Petty Cash & Finance Record</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Melakukan CV screening, interview awal, dan evaluasi microteaching untuk penerimaan tutor baru.">Recruitment Support</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Mengelola kelas privat bahasa Jepang via Zoom & Google Meet secara end-to-end, mulai penjadwalan hingga evaluasi.">Online Class Management</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Menangani komunikasi dengan siswa, wali murid, dan tim internal terkait jadwal, pembayaran, dan kebutuhan operasional.">Customer Communication</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Mengoordinasikan jadwal 30+ siswa dan tutor agar kelas berjalan tepat waktu tanpa benturan jadwal.">Scheduling & Coordination</div>
+      <div class="skill-tag" onclick="showSkillInfo(this)" data-desc="Membuat flashcard digital interaktif dan materi visual untuk pembelajaran bahasa Jepang menggunakan Canva.">Canva & Digital Media</div>
+    </div>
+
+    <div id="skill-popup" class="skill-popup">
+      <div class="skill-popup-inner">
+        <span class="skill-popup-close">✕</span>
+        <p id="skill-popup-text"></p>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <div class="section-label" style="margin-bottom:1.2rem;">Bahasa</div>
+      <div class="lang-table">
+        <div class="lang-row"><span class="lang-name">Indonesia</span><span class="lang-bar"><span style="width:100%"></span></span><span class="lang-tag native">Native</span></div>
+        <div class="lang-row"><span class="lang-name">Inggris</span><span class="lang-bar"><span style="width:60%"></span></span><span class="lang-tag mid">Intermediate</span></div>
+        <div class="lang-row"><span class="lang-name">Jepang</span><span class="lang-bar"><span style="width:55%"></span></span><span class="lang-tag mid">Intermediate</span></div>
+        <div class="lang-row"><span class="lang-name">Spanyol</span><span class="lang-bar"><span style="width:20%"></span></span><span class="lang-tag low">Beginner</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <div class="section-label" style="margin-bottom:1.2rem;">Digital Tools</div>
+
+      <div class="accordion-card">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Google Workspace</span>
+          <span class="accordion-icon">＋</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tool-items" style="padding: 0.5rem 0;">
+            <a href="https://drive.google.com" target="_blank" class="tool-chip">Google Drive</a>
+            <a href="https://docs.google.com" target="_blank" class="tool-chip">Google Docs</a>
+            <a href="https://forms.google.com" target="_blank" class="tool-chip">Google Form</a>
+            <a href="https://mail.google.com" target="_blank" class="tool-chip">Gmail</a>
+            <a href="https://calendar.google.com" target="_blank" class="tool-chip">Google Calendar</a>
+            <a href="https://sheets.google.com" target="_blank" class="tool-chip learning">Spreadsheet <em>Actively Learning</em></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-card" style="margin-top:0.5rem;">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Microsoft Office</span>
+          <span class="accordion-icon">＋</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tool-items" style="padding: 0.5rem 0;">
+            <a href="https://www.microsoft.com/en-us/microsoft-365/word" target="_blank" class="tool-chip">Word</a>
+            <a href="https://www.microsoft.com/en-us/microsoft-365/powerpoint" target="_blank" class="tool-chip">PowerPoint</a>
+            <a href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank" class="tool-chip learning">Excel <em>Actively Learning</em></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-card" style="margin-top:0.5rem;">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Lainnya</span>
+          <span class="accordion-icon">＋</span>
+        </button>
+        <div class="accordion-body">
+          <div class="tool-items" style="padding: 0.5rem 0;">
+            <a href="https://www.canva.com" target="_blank" class="tool-chip">Canva</a>
+            <a href="https://zoom.us" target="_blank" class="tool-chip">Zoom</a>
+            <a href="https://meet.google.com" target="_blank" class="tool-chip">Google Meet</a>
+            <a href="https://chatgpt.com" target="_blank" class="tool-chip">ChatGPT</a>
+            <a href="https://claude.ai" target="_blank" class="tool-chip">Claude.ai</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Pengalaman<br><em>Profesional</em></h2>
+
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Bimbel Cahaya Pelajar</div>
+          <div class="exp-role">Admin Cabang</div>
+        </div>
+        <div class="exp-date">Jan – Feb 2026</div>
+      </div>
+      <ul class="exp-points">
+        <li>Mengelola jadwal belajar 30+ siswa dan tutor, meminimalkan benturan jadwal.</li>
+        <li>Memelihara database siswa berdasarkan paket bimbel dengan akurasi monitoring ±95%.</li>
+        <li>Mendukung rekrutmen tutor: CV screening, interview awal, dan evaluasi microteaching.</li>
+        <li>Mengelola petty cash dan mencatat seluruh pengeluaran operasional cabang.</li>
+        <li>Mengatur pengarsipan dokumen fisik dan digital agar mudah diakses dan siap audit.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Tutor Bahasa Jepang Pemula</div>
+          <div class="exp-role">Freelance Self Employed</div>
+        </div>
+        <div class="exp-date">Sep 2024 – Feb 2025</div>
+      </div>
+      <ul class="exp-points">
+        <li>Mengelola seluruh proses pembelajaran end-to-end secara daring via Zoom & Google Meet.</li>
+        <li>Mengajarkan Hiragana, Katakana, Kanji dasar, tata bahasa, dan kosakata.</li>
+        <li>Mengembangkan flashcard digital interaktif menggunakan Canva.</li>
+        <li>Menyesuaikan metode pengajaran per kebutuhan siswa dengan target peningkatan 5%/bulan.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">PT Baleno Kingdom Indonesia</div>
+          <div class="exp-role">Freelance Sales Associate — Event Bazar</div>
+        </div>
+        <div class="exp-date">Jun – Jul 2025</div>
+      </div>
+      <ul class="exp-points">
+        <li>Pelayanan pelanggan langsung, membantu pemilihan produk dan transaksi selama event.</li>
+        <li>Menangani administrasi fitting dan perhitungan deposit secara akurat.</li>
+        <li>Berkolaborasi dengan tim event untuk kelancaran operasional harian.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="section-label">Work Samples</div>
+  <h2 class="section-title">Contoh<br><em>Pekerjaan</em></h2>
+  <p class="work-intro">
+    Berikut adalah dokumentasi nyata pekerjaan yang telah saya kerjakan — mulai dari materi ajar bahasa Jepang, surat-surat administrasi, hingga pengelolaan data operasional bimbel. Semua dikerjakan mandiri sebagai bagian dari peran saya sehari-hari.
+  </p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('teaching')">📚 Materi Ajar</button>
+    <button class="tab-btn" onclick="showTab('surat')">📄 Surat & Admin</button>
+    <button class="tab-btn" onclick="showTab('data')">🗂️ Data & Keuangan Bimbel</button>
+  </div>
+
+  <!-- TAB: Teaching -->
+  <div id="tab-teaching" class="tab-content active samples-grid">
+    <a href="https://drive.google.com/file/d/18EN8qX3812sNeNpY7Pfv_Sw9QEt3eeRZ/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">📖</div>
+      <div class="sample-num">01 · Modul</div>
+      <div class="sample-title">Modul Belajar Bahasa Jepang</div>
+      <div class="sample-desc">Modul ajar mandiri berbasis Minna no Nihongo 1 & Basic Kanji 1, mencakup hiragana hingga pola kalimat dasar.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1Rc1YLBElQfU3mSL4h4eH5_DZtfR7piKN/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">📝</div>
+      <div class="sample-num">02 · Mini Test</div>
+      <div class="sample-title">Mini Test Bahasa Jepang</div>
+      <div class="sample-desc">Lembar ujian singkat untuk mengukur pemahaman kosakata dan tata bahasa dasar siswa.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1Gurmx3l4o2j5gxMbf0E_YaF04RB1s9s6/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">✅</div>
+      <div class="sample-num">03 · Kunci Jawaban</div>
+      <div class="sample-title">Kunci Jawaban Mini Test</div>
+      <div class="sample-desc">Panduan koreksi lengkap untuk mini test dengan penjelasan jawaban yang tepat.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1UbTC77w6wRrHIxyR-iNUFLyctVuRzAZ/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">🃏</div>
+      <div class="sample-num">04 · Flashcard</div>
+      <div class="sample-title">Flashcard Hiragana & Katakana</div>
+      <div class="sample-desc">Media belajar visual interaktif yang dirancang dengan Canva untuk membantu hafalan huruf Jepang.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1WpUihv3rYjcXihDRBOZEHOD-qmu2pK0k/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">📋</div>
+      <div class="sample-num">05 · Assessment</div>
+      <div class="sample-title">Assessment Bahasa Jepang</div>
+      <div class="sample-desc">Evaluasi komprehensif untuk mengukur progres belajar siswa secara berkala.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1Yw4pulwJChW0nBMYzrjj1MiT5tOZFTxE/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">📗</div>
+      <div class="sample-num">06 · Kunci Assessment</div>
+      <div class="sample-title">Kunci Jawaban Assessment</div>
+      <div class="sample-desc">Pembahasan lengkap jawaban assessment dengan catatan untuk koreksi mandiri.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1AznRYRkZIbwJGbdobn3Zl0wvulxquyf-/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">漢</div>
+      <div class="sample-num">07 · Kanji</div>
+      <div class="sample-title">Materi Kanji Dasar</div>
+      <div class="sample-desc">Lembar belajar kanji berdasarkan Basic Kanji Book 1, dengan stroke order dan contoh penggunaan.</div>
+    </a>
+  </div>
+
+  <!-- TAB: Surat -->
+  <div id="tab-surat" class="tab-content samples-grid">
+    <a href="https://drive.google.com/file/d/1ldmJpBad8TiK35nk8P1W1p9P1kj0mA73/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">💌</div>
+      <div class="sample-num">08 · Surat</div>
+      <div class="sample-title">Pemberitahuan Pembayaran Les</div>
+      <div class="sample-desc">Surat resmi kepada wali murid mengenai tagihan dan jadwal pembayaran les bulanan.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/16knKeSdpCGMOOyoel1zG51hL6BExEeNU/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">🙏</div>
+      <div class="sample-num">09 · Surat</div>
+      <div class="sample-title">Permohonan Maaf KBM Terganggu</div>
+      <div class="sample-desc">Surat formal permohonan maaf atas gangguan kegiatan belajar mengajar disertai keterangan situasi.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1KQmjWUF0MU87aL69u4oIHkesmcGGHVgK/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">📢</div>
+      <div class="sample-num">10 · Surat</div>
+      <div class="sample-title">Pemberitahuan Kelas 12 & Promosi UTBK</div>
+      <div class="sample-desc">Surat pemberitahuan libur KBM untuk kelas 12 sekaligus informasi program kelas persiapan UTBK.</div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1xVJ1UO2aTnFzjnO8LDI4pYN7U_l2mgdd/view?usp=sharing" target="_blank" class="sample-card">
+      <div class="sample-icon">🔄</div>
+      <div class="sample-num">11 · Surat</div>
+      <div class="sample-title">Contoh Surat Reservasi (Perpanjang Les)</div>
+      <div class="sample-desc">Template surat permohonan perpanjangan les sebagai dokumen administrasi standar cabang.</div>
+    </a>
+  </div>
+
+  <!-- TAB: Data Bimbel -->
+  <div id="tab-data" class="tab-content bimbel-grid">
+
+    <div class="privacy-banner">
+      🔒 <strong>Catatan Privasi:</strong> Seluruh nama pada tabel di bawah — baik siswa, tutor, maupun kandidat tentor — ditampilkan dalam bentuk <strong>inisial</strong> untuk menjaga kerahasiaan data pribadi pihak ketiga. Dokumen asli hanya dibagikan atas permintaan dan keperluan yang relevan.
+    </div>
+
+    <!-- Absensi Tutor -->
+    <div class="accordion-card">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Ringkasan Aktivitas Tutor (Jan–Feb 2026)</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Inisial</th><th>Total Sesi</th><th>Periode Aktif</th><th>Mata Pelajaran</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>S. B.</td><td>22 sesi</td><td>Jan – Feb 2026</td><td>IPA, Matematika, B. Indonesia</td></tr>
+            <tr><td>H.</td><td>20 sesi</td><td>Jan – Feb 2026</td><td>Matematika, B. Inggris, Sejarah</td></tr>
+            <tr><td>F. N. A.</td><td>14 sesi</td><td>Jan 2026</td><td>B. Inggris, B. Indonesia, IPA, KKA</td></tr>
+            <tr><td>F.</td><td>10 sesi</td><td>Jan – Feb 2026</td><td>IPS, Sejarah, Sosiologi</td></tr>
+            <tr><td>P.</td><td>8 sesi</td><td>Jan – Feb 2026</td><td>Matematika, B. Inggris</td></tr>
+            <tr><td>E. N.</td><td>2 sesi</td><td>Jan 2026</td><td>IPS</td></tr>
+            <tr><td>Y.</td><td>2 sesi</td><td>Feb 2026</td><td>IPS</td></tr>
+            <tr><td>M. M.</td><td>1 sesi</td><td>Jan 2026</td><td>B. Inggris</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Database Siswa SD -->
+    <div class="accordion-card">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Database Siswa — SD</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Inisial</th><th>Kelas</th><th>Paket</th></tr></thead>
+          <tbody>
+            <tr><td>F. V.</td><td>3 SD</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>E. F.</td><td>5 SD</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>A.</td><td>5 SD</td><td><span style="font-size:0.7rem;color:var(--mid-gray)">Off</span></td></tr>
+            <tr><td>K. V. C.</td><td>6 SD</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Database Siswa SMP Kelas 7 -->
+    <div class="accordion-card">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Database Siswa — SMP Kelas 7</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Inisial</th><th>Kelas</th><th>Paket</th></tr></thead>
+          <tbody>
+            <tr><td>A. A. A.</td><td>7</td><td><span class="badge-paket badge-prestasi">Prestasi</span></td></tr>
+            <tr><td>A. A. H.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>H.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>M. Z. F.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>Q. A. A.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>Q. A. Az.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>S. S.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>A. K.</td><td>7</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Database Siswa SMP Kelas 8–9 -->
+    <div class="accordion-card">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Database Siswa — SMP Kelas 8 & 9</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Inisial</th><th>Kelas</th><th>Paket</th></tr></thead>
+          <tbody>
+            <tr><td>S. S. S.</td><td>8-2</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>A. A. T.</td><td>8-2</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>M. Z. F.</td><td>8-2</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>A. K. A.</td><td>8-2</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>A. H. D.</td><td>9 (8-1)</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+            <tr><td>F. N. G.</td><td>9 (8-1)</td><td><span class="badge-paket badge-basic">Basic</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Database Kandidat Tentor -->
+    <div class="accordion-card">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Database Kandidat Tentor</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Inisial</th><th>Mapel</th><th>Jenjang</th><th>Tipe</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>E. N.</td><td>Sejarah</td><td>SMP – SMA</td><td>Onsite</td><td style="color:var(--accent)">✅ Diterima</td></tr>
+            <tr><td>J. H. K.</td><td>Sosiologi</td><td>SMP – SMA</td><td>Online</td><td style="color:var(--dusty-rose)">✗ Canceled</td></tr>
+            <tr><td>F. N. A.</td><td>Matematika</td><td>SD – SMA</td><td>Online</td><td style="color:var(--dusty-rose)">✗ Canceled</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Catatan Keuangan -->
+    <div class="accordion-card" style="grid-column: 1 / -1;">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span>Catatan Keuangan Operasional</span>
+        <span class="accordion-icon">＋</span>
+      </button>
+      <div class="accordion-body">
+        <p class="bimbel-note" style="margin-bottom:1.25rem;">Rekap belanja operasional yang saya kelola sebagai admin cabang.</p>
+        <div class="finance-grid">
+          <div class="finance-card">
+            <h5>📅 13 Januari 2026</h5>
+            <div class="finance-row"><span>Kopi, Susu, Gula, Teh</span><span>Rp78.000</span></div>
+            <div class="finance-row"><span>Vit Gelas 1 dus</span><span>Rp23.000</span></div>
+            <div class="finance-row"><span>Kertas A4 1 rim</span><span>Rp43.000</span></div>
+            <div class="finance-row"><span>Biaya admin transfer</span><span>Rp2.500</span></div>
+            <div class="finance-total"><span>Sisa Kas</span><span>Rp3.500</span></div>
+          </div>
+          <div class="finance-card">
+            <h5>📅 15 Januari 2026</h5>
+            <div class="finance-row"><span>Makan Tim (Ayam Geprek)</span><span>Rp65.000</span></div>
+            <div class="finance-row"><span>Stop Kontak, Saklar, Steker</span><span>Rp51.000</span></div>
+            <div class="finance-row"><span>Paku Clum No.10</span><span>Rp12.000</span></div>
+            <div class="finance-row"><span>Biaya admin transfer</span><span>Rp2.500</span></div>
+            <div class="finance-total"><span>Sisa Kas</span><span>Rp69.500</span></div>
+          </div>
+          <div class="finance-card">
+            <h5>📅 22 Januari 2026</h5>
+            <div class="finance-row"><span>Kapal Api Mini 3 renceng</span><span>Rp30.000</span></div>
+            <div class="finance-row"><span>Gula 1 kg</span><span>Rp18.500</span></div>
+            <div class="finance-total"><span>Sisa Kas</span><span>Rp21.000</span></div>
+          </div>
+          <div class="finance-card">
+            <h5>📅 28 Januari 2026</h5>
+            <div class="finance-row"><span>Kertas HVS A4 (2 rim)</span><span>Rp86.000</span></div>
+            <div class="finance-row"><span>Kertas HVS F4 (1 rim)</span><span>Rp48.000</span></div>
+            <div class="finance-row"><span>Biaya admin transfer</span><span>Rp2.500</span></div>
+            <div class="finance-total"><span>Sisa Kas</span><span>Rp43.500</span></div>
+          </div>
+          <div class="finance-card">
+            <h5>📅 2 Februari 2026</h5>
+            <div class="finance-row"><span>Kopi 3 renceng</span><span>Rp30.000</span></div>
+            <div class="finance-row"><span>Susu 6 sachet</span><span>Rp6.000</span></div>
+            <div class="finance-total"><span>Sisa Kas</span><span>Rp10.000</span></div>
+          </div>
+          <div class="finance-card" style="border-left: 3px solid var(--dusty-rose);">
+            <h5>📅 Kasbon Karyawan</h5>
+            <div class="finance-row"><span>14 Jan — Kasbon Mingguan</span><span>Rp100.000</span></div>
+            <div class="finance-row"><span>21 Jan — Kasbon Mingguan</span><span>Rp100.000</span></div>
+            <div class="finance-row"><span>4 Feb — Kasbon Mingguan</span><span>Rp100.000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Mari<br><em>Terhubung</em></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">
+        Saya terbuka untuk peluang remote — baik paruh waktu maupun project-based. Jika Anda membutuhkan seseorang yang teliti, mandiri, dan bisa diandalkan untuk pekerjaan administratif atau pengajaran bahasa Jepang, saya senang mendengar lebih lanjut.
+      </p>
+      <div class="contact-links">
+        <a href="https://wa.me/6281511945148" target="_blank" class="contact-link">
+          <span class="contact-icon">📱</span>
+          +62 815-1194-5148
+        </a>
+        <button onclick="window.location.href='mai'+'lto:'+'novelinatia'+'@'+'gmail.com'" class="contact-link contact-email-btn">
+          <span class="contact-icon">✉️</span>
+          novelinatia@gmail.com
+        </button>
+        <a href="https://www.linkedin.com/in/tiavanka-novelina-lutfida-b62787360/" target="_blank" class="contact-link">
+          <span class="contact-icon">💼</span>
+          LinkedIn — Tiavanka Novelina Lutfida
+        </a>
+      </div>
+    </div>
+
+    <div class="open-to">
+      <h4>Terbuka untuk...</h4>
+      <ul>
+        <li>Remote admin & data entry (paruh waktu / project)</li>
+        <li>Privat online bahasa Jepang — Beginner Level</li>
+        <li>Virtual assistant & koordinasi operasional</li>
+        <li>Penerjemahan dokumen Indonesia–Jepang (level dasar–menengah)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Tiavanka Novelina Lutfida · All rights reserved</p>
+  <span class="footer-jp">ポートフォリオ · 事務管理 · 日本語</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function showSkillInfo(el) {
+    const title = el.textContent.trim();
+    const desc = el.getAttribute('data-desc');
+    const popup = document.getElementById('skill-popup');
+    let titleEl = popup.querySelector('.skill-popup-title');
+    if (!titleEl) {
+      titleEl = document.createElement('p');
+      titleEl.className = 'skill-popup-title';
+      popup.querySelector('.skill-popup-inner').prepend(titleEl);
+    }
+    titleEl.textContent = title;
+    document.getElementById('skill-popup-text').textContent = desc;
+    popup.classList.add('show');
+  }
+
+  document.getElementById('skill-popup').addEventListener('click', function(e) {
+    this.classList.remove('show');
+  });
+
+  document.querySelector && document.addEventListener('DOMContentLoaded', function() {
+    const popup = document.getElementById('skill-popup');
+    if (popup) {
+      popup.querySelector('.skill-popup-inner').addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+    }
+  });
+
+  // Set email link dynamically to avoid encoding
+  const u = 'novelinatia';
+  const d = 'gmail.com';
+  const el = document.getElementById('email-link');
+  if (el) el.href = 'mailto:' + u + '@' + d;
+
+  function copyEmail() {
+    const email = 'novelinatia@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const copied = document.getElementById('email-copied');
+      copied.style.display = 'inline';
+      setTimeout(() => { copied.style.display = 'none'; }, 2000);
+    });
+  }
+
+  function toggleAccordion(btn) {
+    const card = btn.closest('.accordion-card');
+    card.classList.toggle('open');
+  }
+
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+    document.getElementById('tab-' + tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card, .sample-card, .accordion-card, .finance-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s, border-color 0.3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
